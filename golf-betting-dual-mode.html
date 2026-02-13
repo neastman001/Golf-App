@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Golf Betting App</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
@@ -901,11 +901,15 @@
                 scotchWon > 0 ? 'Team 1 Wins!' : scotchWon < 0 ? 'Team 2 Wins!' : 'Tie';
             document.getElementById('teamScotchMoney').textContent = `$${Math.abs(scotchWon) * pv}`;
 
-            const total = (Math.abs(skinsWon) + Math.abs(nassauWon) + Math.abs(scotchWon)) * pv;
-            const totalWinner = (skinsWon + nassauWon + scotchWon) > 0 ? 'Team 1' : 
-                               (skinsWon + nassauWon + scotchWon) < 0 ? 'Team 2' : 'Tie';
+            // Net points from Team 1's perspective (positive = Team 1 ahead)
+            const skinsMoney = skinsWon * pv;
+            const nassauMoney = nassauWon * pv;
+            const scotchMoney = scotchWon * pv;
+            const netTotal = skinsMoney + nassauMoney + scotchMoney;
+            const totalWinner = netTotal > 0 ? 'Team 1 Wins!' :
+                               netTotal < 0 ? 'Team 2 Wins!' : 'Tie';
             document.getElementById('teamTotalWinner').textContent = totalWinner;
-            document.getElementById('teamTotalMoney').textContent = `$${total}`;
+            document.getElementById('teamTotalMoney').textContent = `$${Math.abs(netTotal)}`;
 
             showScreen('teamResultsScreen');
         }
